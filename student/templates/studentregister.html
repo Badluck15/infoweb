@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Register Page</title>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      background: #f7f9fc;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 80px 0 50px 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      color: #293241;
+    }
+    form {
+      background: white;
+      padding: 36px 30px;
+      box-shadow: 0 6px 22px rgba(44,62,80,0.12);
+      border-radius: 12px;
+      width: 370px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #22314b;
+      font-size: 1rem;
+      text-align: left;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #ccd9e6;
+      border-radius: 7px;
+      font-size: 1rem;
+      background: #f8fbfc;
+      transition: border 0.2s;
+      box-sizing: border-box;
+    }
+    input:focus {
+      outline: none;
+      border-color: #3965f6;
+    }
+    .errors {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 11px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      box-shadow: 0 1px 9px rgba(57,101,246,0.47);
+      transition: background 0.23s;
+    }
+    button[type="submit"] {
+      background: #3965f6;
+    }
+    button[type="submit"]:hover {
+      background: #293241;
+    }
+    .back-button {
+      background: #777;
+    }
+    .back-button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <form method="post">
+    {% csrf_token %}
+    {{ user.non_field_errors }}
+    <label for="id_username">Your ID:</label>
+    <input id="id_username" name="username" type="text" value="{{ user.data.username }}">
+    <div class="errors">{{ user.errors.username }}</div>
+
+    <label for="id_password1">Create Password:</label>
+    {{ user.password1 }}
+    <div class="errors">{{ user.password1.errors }}</div>
+
+    <label for="id_password2">Confirm Password:</label>
+    {{ user.password2 }}
+    <div class="errors">{{ user.password2.errors }}</div>
+
+    <div class="buttons">
+      <button type="submit">Save</button>
+      <a href="/home/login_student/" class="back-button" style="text-decoration:none;text-align:center;">Back</a>
+    </div>
+  </form>
+</body>
+</html>

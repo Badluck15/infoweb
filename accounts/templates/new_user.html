@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Edit Page</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      padding-top: 80px;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .account-menu {
+      position: fixed;
+      top: 24px;
+      right: 36px;
+      z-index: 10;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .account-btn {
+      padding: 8px 22px;
+      background: #3965f6;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: background .23s;
+      outline: none;
+      box-shadow: 0 1px 4px rgba(60,60,70,0.07);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .account-btn:hover {
+      background: #293241;
+      color: #f8fafc;
+    }
+
+    .edit-container {
+      background: #fff;
+      margin: 0 auto;
+      max-width: 430px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(44,62,80,0.09);
+      padding: 38px 30px 30px 30px;
+      margin-top: 12px;
+    }
+
+    .edit-container h2 {
+      margin-bottom: 30px;
+      color: #293241;
+      font-size: 2rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    form p {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #293241;
+      font-size: 1rem;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ccd9e6;
+      border-radius: 7px;
+      font-size: 1rem;
+      margin-top: 5px;
+      margin-bottom: 7px;
+      background: #f8fbfc;
+      transition: border .18s;
+    }
+    input:focus, select:focus {
+      border: 1.5px solid #3965f6;
+      outline: none;
+    }
+
+    .errors {
+      color: #e74c3c;
+      font-size: 0.95rem;
+      margin-top: 2px;
+      margin-bottom: 3px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background: #3965f6;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 18px;
+      transition: background .23s;
+      cursor: pointer;
+      box-shadow: 0 1px 8px rgba(44,62,80,0.07);
+    }
+    button[type="submit"]:hover {
+      background: #293241;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Account/Menu Buttons at Top Right -->
+  <div class="account-menu">
+    <a href="/home/login_teacher/table/" class="account-btn">TABLE</a>
+    <a href="/home/login_teacher/password_change/" class="account-btn">Password Change</a>
+    <a href="/home/login_teacher/logout/" class="account-btn">Logout</a>
+  </div>
+
+  <div class="edit-container">
+    <h2>Edit Student</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <p>
+        {{ form.name.label_tag }}<br>
+        {{ form.name }}<br>
+        <span class="errors">{{ form.name.errors }}</span>
+      </p>
+      <p>
+        {{ form.roll_number.label_tag }}<br>
+        {{ form.roll_number }}<br>
+        <span class="errors">{{ form.roll_number.errors }}</span>
+      </p>
+      <p>
+       Gendre <br>
+        {{ form.sex }}<br>
+        <span class="errors">{{ form.sex.errors }}</span>
+      </p>
+      <p>
+        {{ form.first_semister_results.label_tag }}<br>
+        {{ form.first_semister_results }}<br>
+        <span class="errors">{{ form.first_semister_results.errors }}</span>
+      </p>
+      <p>
+        {{ form.second_semister_results.label_tag }}<br>
+        {{ form.second_semister_results }}<br>
+        <span class="errors">{{ form.second_semister_results.errors }}</span>
+      </p>
+      <p>
+        {{ form.backloks.label_tag }}<br>
+        {{ form.backloks }}<br>
+        <span class="errors">{{ form.backloks.errors }}</span>
+      </p>
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</body>
+</html>

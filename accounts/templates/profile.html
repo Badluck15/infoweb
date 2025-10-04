@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Student Profile</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      background: #f7f9fc;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding-top: 80px;
+      min-height: 100vh;
+      text-align: center;
+      color: #293241;
+    }
+    .account-menu {
+      position: fixed;
+      top: 24px;
+      right: 36px;
+      display: flex;
+      gap: 14px;
+      z-index: 99;
+    }
+    .account-btn {
+      padding: 8px 22px;
+      background: #3965f6;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+      box-shadow: 0 1px 4px rgba(60,60,70,0.07);
+      outline: none;
+      display: inline-block;
+    }
+    .account-btn:hover {
+      background: #293241;
+      color: #f8fafc;
+    }
+    .profile-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(44,62,80,0.11);
+      padding: 38px 30px;
+      text-align: center;
+    }
+    .profile-container h1 {
+      margin-bottom: 12px;
+      font-size: 2.4rem;
+      font-weight: 700;
+    }
+    .profile-container h2 {
+      margin-bottom: 28px;
+      font-weight: 600;
+      color: #536d89;
+      font-size: 1.4rem;
+    }
+    .profile-container h3 {
+      margin: 10px 0;
+      font-weight: 500;
+      color: #22314b;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div class="account-menu">
+    <a href="logout/" class="account-btn">Logout</a>
+    <a href="passwordchange/" class="account-btn">Change Password</a>
+  </div>
+
+  <div class="profile-container">
+    <h1>{{ members.name }}</h1>
+    <h2>Roll Number: {{ members.roll_number }}</h2>
+    <h3>Gender: {{ members.sex }}</h3>
+    <h3>1st Semester Results: {{ members.first_semister_results }}</h3>
+    <h3>2nd Semester Results: {{ members.second_semister_results }}</h3>
+    <h3>Backlogs: {{ members.backloks }}</h3>
+  </div>
+</body>
+</html>

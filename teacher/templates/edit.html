@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Edit Page</title>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      background: #f7f9fc;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 80px 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: #293241;
+    }
+    .form-container {
+      background: white;
+      box-shadow: 0 8px 24px rgba(44,62,80,0.11);
+      border-radius: 10px;
+      padding: 38px 32px;
+      max-width: 420px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #293241;
+    }
+    p {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #22314b;
+      margin-bottom: 8px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ccd9e6;
+      border-radius: 7px;
+      font-size: 1rem;
+      background: #f8fbfc;
+      transition: border 0.23s;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: #3965f6;
+      outline: none;
+    }
+    .errors {
+      color: #e74c3c;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      margin-bottom: 4px;
+      display: block;
+    }
+    button[type="submit"] {
+      background: #3965f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      padding: 12px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.23s;
+      box-shadow: 0 1px 10px rgba(57,101,246,0.47);
+      margin-top: 15px;
+    }
+    button[type="submit"]:hover {
+      background: #293241;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>{{ user }}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <p>
+        {{ form.name.label_tag }}<br>
+        {{ form.name }}<br>
+        <span class="errors">{{ form.name.errors }}</span>
+      </p>
+      <p>
+        {{ form.roll_number.label_tag }}<br>
+        {{ form.roll_number }}<br>
+        <span class="errors">{{ form.roll_number.errors }}</span>
+      </p>
+      <p>
+        {{ form.sex.label_tag }}<br>
+        {{ form.sex }}<br>
+        <span class="errors">{{ form.sex.errors }}</span>
+      </p>
+      <p>
+        {{ form.first_semister_results.label_tag }}<br>
+        {{ form.first_semister_results }}<br>
+        <span class="errors">{{ form.first_semister_results.errors }}</span>
+      </p>
+      <p>
+        {{ form.second_semister_results.label_tag }}<br>
+        {{ form.second_semister_results }}<br>
+        <span class="errors">{{ form.second_semister_results.errors }}</span>
+      </p>
+      <p>
+        {{ form.backloks.label_tag }}<br>
+        {{ form.backloks }}<br>
+        <span class="errors">{{ form.backloks.errors }}</span>
+      </p>
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</body>
+</html>

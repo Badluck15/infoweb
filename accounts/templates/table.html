@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Table</title>
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding-top: 70px;
+      text-align: center;
+    }
+
+    .account-menu {
+      position: fixed;
+      top: 24px;
+      right: 36px;
+      z-index: 10;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .account-btn {
+      padding: 8px 22px;
+      background: #3965f6;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: background .23s;
+      outline: none;
+      box-shadow: 0 1px 4px rgba(60,60,70,0.07);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .account-btn:hover {
+      background: #293241;
+      color: #f8fafc;
+    }
+
+    h1 {
+      color: #293241;
+      margin-bottom: 30px;
+    }
+
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      width: 90%;
+      max-width: 920px;
+      border-radius: 0.5em;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #dbe2e8;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    th {
+      font-size: 1.1rem;
+      background: #293241;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    tr:nth-child(even) {
+      background: #f0f4fa;
+    }
+
+    tr:hover {
+      background: #e5eeff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .active-row {
+      background: #b2cdf7 !important;
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const rows = document.querySelectorAll("tr");
+      rows.forEach((row, index) => {
+        if(index === 0) return;
+        row.addEventListener("click", function(){
+          rows.forEach(r => r.classList.remove('active-row'));
+          row.classList.add('active-row');
+        });
+      });
+    });
+
+    function confirmRemoval() {
+      return confirm('Are you sure you want to remove this student?');
+    }
+  </script>
+</head>
+<body>
+  <!-- Account/Menu Buttons at Top Right -->
+  <div class="account-menu">
+    <a href="/home/login_teacher/table/new_user/" class="account-btn">Add Student</a>
+    <a href="/home/login_teacher/password_change/" class="account-btn">Password Change</a>
+    <a href="/home/login_teacher/logout/" class="account-btn">Logout</a>
+  </div>
+
+  <h1>STUDENT</h1>
+
+  <table>
+    <tr>
+      <th>s.no</th>
+      <th>name</th>
+      <th>gender</th>
+      <th>roll no</th>
+      <th>1st seminter</th>
+      <th>2nd seminter</th>
+      <th>backloks</th>
+      <th>Edit</th>
+      <th>Remove</th>
+    </tr>
+    {% for x in members %}
+    <tr>
+      <td>{{forloop.counter}}</td>
+      <td>{{x.name}}</td>
+      <td>{{x.sex}}</td>
+      <td>{{x.roll_number}}</td>
+      <td>{{x.first_semister_results}}</td>
+      <td>{{x.second_semister_results}}</td>
+      <td>{{x.backloks}}</td>
+      <td><a href="{% url 'edit' x.id %}" class="account-btn" style="padding:5px 18px;font-size:.92rem;">Edit</a></td>
+      <td><a href="/home/login_teacher/table/remove/{{x.roll_number}}/" class="account-btn" style="background:#f44336; padding:5px 18px; font-size:.92rem;"
+           onclick="return confirmRemoval();">Remove</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
